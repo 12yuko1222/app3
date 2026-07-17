@@ -1,7 +1,7 @@
 import chromadb
 from dotenv import load_dotenv
 import os
-# 1. استيراد مكتبة Groq بدلاً من OpenAI
+# 1. استيراد مكتبة Groq 
 from groq import Groq 
 
 load_dotenv()
@@ -27,7 +27,7 @@ client = Groq(
     api_key=os.getenv("GROQ_API_KEY")
 )
 
-# بناء البرومبت (يبقى كما هو بدون أي تغيير)
+# بناء البرومبت 
 system_prompt = """
 You are an expert AI assistant specialized in clinical trial protocols, specifically trained on the SPIRIT-PRO Extension and PROTEUS Consortium guidelines. 
 
@@ -48,8 +48,7 @@ Metadata:
 """ + str(results['metadatas']) + """
 """
 
-# 3. إرسال الطلب مع تغيير اسم الموديل ليكون مدعوماً من Groq ومجاني
-# إرسال الطلب مع تغيير اسم الموديل ليكون مدعوماً ومتاحاً مجاناً في Groq
+# 3. إرسال الطلب مع تغيير اسم الموديل ليكون مدعوماً من Groq 
 response = client.chat.completions.create(
     model="llama-3.1-8b-instant",  # الاسم المحدث والمتاح حالياً
     messages=[
